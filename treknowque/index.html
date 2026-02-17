@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treknowque</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="trek-nav">
+        <a href="#home" class="trek-nav-logo"><img src="../logo.png" alt="Treknowque"></a>
+        <div class="trek-nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#explore">Explore</a>
+        </div>
+    </nav>
+
+    <!-- Section 1: Home (name of website) -->
+    <section id="home" class="trek-section trek-home">
+        <div class="master-header home-header">
+            <h1 class="master-logo">Treknowque</h1>
+            <p class="master-tagline">Your hub for workshops</p>
+            <p class="home-sub"></p>
+        </div>
+    </section>
+
+    <!-- Section 2: About -->
+    <section id="about" class="trek-section trek-about">
+        <h2 class="page-title">About Treknowque</h2>
+        <div class="about-content">
+            <p class="about-lead">Treknowque brings together our two projects in one place.</p>
+            <p>You'll find <strong>skydrift</strong> (drones & flight training)  and <strong>Hummer</strong> (RC vehicles & electronics)— each has its own focus. Pick whichever sounds more interesting.</p>
+            <p>We run hands-on workshops at colleges: you can build drones, wire up RC cars, or do both. Scroll down to explore and jump into either project.</p>
+        </div>
+        <div class="about-highlights">
+            <div class="about-highlight-item"><span class="about-h-icon">◈</span> Workshops & training</div>
+            <div class="about-highlight-item"><span class="about-h-icon">◈</span> Drone & RC projects</div>
+            <div class="about-highlight-item"><span class="about-h-icon">◈</span> Colleges & institutions</div>
+        </div>
+    </section>
+
+    <!-- Stats: workshops, students, colleges -->
+    <section class="trek-stats" id="stats">
+        <div class="trek-stats-inner">
+            <div class="trek-stat">
+                <span class="trek-stat-num" data-count="50">0</span><span class="trek-stat-plus">+</span>
+                <span class="trek-stat-label">Workshops held</span>
+            </div>
+            <div class="trek-stat">
+                <span class="trek-stat-num" data-count="500">0</span><span class="trek-stat-plus">+</span>
+                <span class="trek-stat-label">Students</span>
+            </div>
+            <div class="trek-stat">
+                <span class="trek-stat-num" data-count="20">0</span><span class="trek-stat-plus">+</span>
+                <span class="trek-stat-label">Colleges</span>
+            </div>
+            <div class="trek-stat">
+                <span class="trek-stat-num">2</span>
+                <span class="trek-stat-label">Projects</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Explore for more -->
+    <section id="explore" class="trek-section trek-explore">
+        <h2 class="master-logo section-heading">Explore</h2>
+        <p class="master-tagline">Hummer or Sky Drift — take your pick</p>
+        <div class="master-grid">
+            <a href="../hummer/index.html" class="master-card hummer">
+                <div class="card-image">
+                    <img src="../hummer-card.png" alt="Hummer vehicle">
+                </div>
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <span class="card-label">Project</span>
+                    <h3 class="card-title">Hummer</h3>
+                    <p class="card-desc">Assemble and configure a Hummer RC — chassis, suspension, motor drivers, wireless communication, embedded control. Mechanical, electronics, real-time control.</p>
+                    <span class="card-cta">Enter →</span>
+                </div>
+            </a>
+            <a href="../skydrift.html" class="master-card skydrift">
+                <div class="card-image">
+                    <img src="../drone-card.png" alt="Sky Drift">
+                </div>
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <span class="card-label">Project</span>
+                    <h3 class="card-title">Sky Drift</h3>
+                    <p class="card-desc">Build drones from scratch — frame assembly, motors, sensors, soldering, embedded config, flight testing. Hardware and software, aligned with industry practices.</p>
+                    <span class="card-cta">Enter →</span>
+                </div>
+            </a>
+        </div>
+    </section>
+    <script>
+    (function() {
+        var ran = false;
+        function animateCounters() {
+            if (ran) return;
+            var el = document.querySelector('.trek-stats');
+            if (!el) return;
+            var rect = el.getBoundingClientRect();
+            if (rect.top > window.innerHeight) return;
+            ran = true;
+            var nums = el.querySelectorAll('.trek-stat-num[data-count]');
+            nums.forEach(function(n) {
+                var target = parseInt(n.getAttribute('data-count'), 10);
+                if (isNaN(target)) return;
+                var start = 0, duration = 1600, startTime = null;
+                function step(now) {
+                    if (!startTime) startTime = now;
+                    var t = Math.min((now - startTime) / duration, 1);
+                    var eased = 1 - Math.pow(1 - t, 3);
+                    n.textContent = Math.floor(eased * target);
+                    if (t < 1) requestAnimationFrame(step);
+                    else n.textContent = target;
+                }
+                requestAnimationFrame(step);
+            });
+        }
+        window.addEventListener('scroll', function() { animateCounters(); }, { passive: true });
+        window.addEventListener('load', function() { animateCounters(); });
+    })();
+    </script>
+</body>
+</html>

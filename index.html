@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Treknowque</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="treknowque/styles.css">
+    <style>
+        body { background: #0a0a0a; }
+        .trek-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .trek-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.55) 100%);
+            pointer-events: none;
+        }
+        .trek-bg-img {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+            filter: blur(0px);
+            transition: filter 0.35s ease-out;
+        }
+        .trek-nav, .trek-section, .trek-stats { position: relative; z-index: 1; }
+    </style>
+</head>
+<body>
+    <div class="trek-bg" id="trekBg">
+        <img src="treknowque.png" alt="" class="trek-bg-img" id="trekBgImg">
+    </div>
+    <nav class="trek-nav">
+        <a href="#home" class="trek-nav-logo"><img src="logo.png" alt="Treknowque"></a>
+        <div class="trek-nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#explore">Explore</a>
+        </div>
+    </nav>
+
+    <!-- Section 1: Home (name of website) -->
+    <section id="home" class="trek-section trek-home">
+        <div class="master-header home-header">
+            <h1 class="master-logo">Treknowque</h1>
+            <p class="master-tagline">The Engineer’s Quest</p>
+        </div>
+    </section>
+
+    <!-- Section 2: About -->
+    <section id="about" class="trek-section trek-about">
+        <h2 class="page-title">About Treknowque</h2>
+        <div class="about-content">
+            <p class="about-lead">Treknowque by SSEV Softsols empowers future innovators through immersive, on-campus workshops. Students design and build drones, RC cars, and monster trucks from the ground up, gaining practical engineering skills, creative problem-solving abilities, and collaborative experience — all while enjoying the excitement of transforming ideas into reality.</p>
+        </div>
+        <div class="about-highlights">
+            <div class="about-highlight-item"><span class="about-h-icon">◈</span> Workshops & training</div>
+            <div class="about-highlight-item"><span class="about-h-icon">◈</span> Drone & RC projects</div>
+            <div class="about-highlight-item"><span class="about-h-icon">◈</span> Colleges & institutions</div>
+        </div>
+    </section>
+
+    <!-- Stats: workshops, students, colleges -->
+    <section class="trek-stats" id="stats">
+        <div class="trek-stats-inner">
+            <div class="trek-stat">
+                <span class="trek-stat-num" data-count="10">0</span><span class="trek-stat-plus">+</span>
+                <span class="trek-stat-label">Workshops held</span>
+            </div>
+            <div class="trek-stat">
+                <span class="trek-stat-num" data-count="100">0</span><span class="trek-stat-plus">+</span>
+                <span class="trek-stat-label">Students</span>
+            </div>
+            <div class="trek-stat">
+                <span class="trek-stat-num" data-count="5">0</span><span class="trek-stat-plus">+</span>
+                <span class="trek-stat-label">University</span>
+            </div>
+            <div class="trek-stat">
+                <span class="trek-stat-num"></span>
+                <span class="trek-stat-label"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Explore – choose Hummer or Sky Drift -->
+    <section id="explore" class="trek-section trek-explore">
+        <h2 class="master-logo section-heading">Explore our workshops</h2>
+        <p class="master-tagline"> Take your pick</p>
+        <div class="master-grid">
+            <a href="skydrift.html" class="master-card skydrift">
+                <div class="card-image">
+                    <img src="drone-card.png" alt="Sky Drift">
+                </div>
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <span class="card-label"></span>
+                    <h3 class="card-title">Sky Drift</h3>
+                    <p class="card-desc">Build drones from scratch — frame assembly, motors, sensors, soldering, embedded config, flight testing. Hardware and software, aligned with industry practices.</p>
+                    <span class="card-cta">Enter →</span>
+                </div>
+            </a>
+            <a href="hummer/index.html" class="master-card hummer">
+                <div class="card-image">
+                    <img src="hummer-card.png" alt="Hummer vehicle">
+                </div>
+                <div class="card-bg"></div>
+                <div class="card-content">
+                    <span class="card-label"></span>
+                    <h3 class="card-title">Hummer</h3>
+                    <p class="card-desc">Assemble and configure a Hummer RC — chassis, suspension, motor drivers, wireless communication, embedded control. Mechanical, electronics, real-time control.</p>
+                    <span class="card-cta">Enter →</span>
+                </div>
+            </a>
+        </div>
+    </section>
+    <script>
+    (function() {
+        var ran = false;
+        function animateCounters() {
+            if (ran) return;
+            var el = document.querySelector('.trek-stats');
+            if (!el) return;
+            var rect = el.getBoundingClientRect();
+            if (rect.top > window.innerHeight) return;
+            ran = true;
+            var nums = el.querySelectorAll('.trek-stat-num[data-count]');
+            nums.forEach(function(n) {
+                var target = parseInt(n.getAttribute('data-count'), 10);
+                if (isNaN(target)) return;
+                var start = 0, duration = 1600, startTime = null;
+                function step(now) {
+                    if (!startTime) startTime = now;
+                    var t = Math.min((now - startTime) / duration, 1);
+                    var eased = 1 - Math.pow(1 - t, 3);
+                    n.textContent = Math.floor(eased * target);
+                    if (t < 1) requestAnimationFrame(step);
+                    else n.textContent = target;
+                }
+                requestAnimationFrame(step);
+            });
+        }
+        window.addEventListener('scroll', function() { animateCounters(); }, { passive: true });
+        window.addEventListener('load', function() { animateCounters(); });
+
+        /* Scroll-based background blur */
+        function updateBlur() {
+            var img = document.getElementById('trekBgImg');
+            if (!img) return;
+            var scrollY = window.scrollY || window.pageYOffset;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            var blur = docHeight > 0 ? Math.min(12, (scrollY / docHeight) * 12) : 0;
+            img.style.filter = 'blur(' + blur + 'px)';
+        }
+        window.addEventListener('scroll', updateBlur, { passive: true });
+        window.addEventListener('load', updateBlur);
+    })();
+    </script>
+</body>
+</html>

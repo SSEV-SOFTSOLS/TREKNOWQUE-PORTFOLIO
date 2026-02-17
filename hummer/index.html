@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hummer RC - Cyber Truck RC Car Workshop</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script>
+        // Immediate autoplay - runs before page loads
+        (function() {
+            const initAutoPlay = () => {
+                const videos = document.querySelectorAll('video');
+                videos.forEach(video => {
+                    video.controls = false;
+                    video.removeAttribute('controls');
+                    video.muted = true;
+                    video.volume = 0;
+                    video.setAttribute('playsinline', 'true');
+                    video.setAttribute('webkit-playsinline', 'true');
+                    
+                    const tryPlay = () => {
+                        video.play().catch(e => {
+                            console.log('Autoplay blocked, will retry:', e);
+                            setTimeout(() => video.play(), 100);
+                        });
+                    };
+                    
+                    tryPlay();
+                    video.addEventListener('loadeddata', tryPlay);
+                    video.addEventListener('canplay', tryPlay);
+                    video.addEventListener('canplaythrough', tryPlay);
+                });
+            };
+            
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initAutoPlay);
+            } else {
+                initAutoPlay();
+            }
+            
+            setTimeout(initAutoPlay, 50);
+        })();
+    </script>
+</head>
+<body>
+    <!-- Navigation: Home (left), Logo (right) -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="../index.html" class="nav-home">Home</a>
+            <div class="nav-brand">
+                <h1>Hummer <span class="accent">RC</span></h1>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <video id="hero-video" class="hero-video" autoplay muted playsinline preload="auto" webkit-playsinline="true" style="pointer-events: none;">
+            <source src="hammer2.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-background">
+            <div class="grid-overlay"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title" id="hummer-title">
+                    <span class="title-main">Hummer <span class="accent">RC</span></span>
+                </h1>
+                <div class="hero-buttons" id="hero-buttons">
+                    <a href="#workshops" class="btn btn-primary">Join Workshop</a>
+                    <a href="#about" class="btn btn-secondary">Learn More</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="cyber-truck-placeholder">
+                    <div class="truck-body">
+                        <div class="truck-window"></div>
+                        <div class="truck-wheels">
+                            <div class="wheel"></div>
+                            <div class="wheel"></div>
+                            <div class="wheel"></div>
+                            <div class="wheel"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse"></div>
+        </div>
+    </section>
+
+    <!-- Fixed Background Video for all sections except home -->
+    <video id="page-bg-video" class="page-bg-video" autoplay muted loop playsinline preload="auto" webkit-playsinline="true" style="pointer-events: none;">
+        <source src="hammer4.mp4" type="video/mp4">
+    </video>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title"> <span class="accent">Hummer RC</span></h2>
+
+            </div>
+            <div class="about-content">
+                <div class="about-text" style="text-align: center !important; margin: 0 auto !important; width: auto !important; max-width: 900px !important;">
+                    <h3 style="text-align: center !important; margin: 0 auto 1.5rem auto !important; width: auto !important; max-width: 800px !important;"></h3>
+                    <p style="text-align: center !important; margin: 0 auto 1.5rem auto !important; width: auto !important; max-width: 800px !important; display: block !important;">
+                        In this workshop, students assemble and configure a Hummer RC vehicle while learning about chassis structure, suspension systems, motor drivers, wireless communication, and embedded control systems. The program strengthens their understanding of mechanical assembly, electronics, and real-time control systems.
+                    </p>
+                    <p style="text-align: center !important; margin: 0 auto 1.5rem auto !important; width: auto !important; max-width: 800px !important; display: block !important;">
+                        You get a full engineer kit and build your own Hummer RC. The workshop runs at colleges and gives you practical skills — assemble, wire, and drive.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Technical <span class="accent">Features</span></h2>
+                <p class="section-subtitle">What you’ll build and learn</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Complete Cyber-Truck Assembly</h3>
+                    <p>Put it all together: chassis, body panels, suspension, and structure. Acrylic/ABS chassis, 4-wheel drive — build the full Cyber Truck from the ground up.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Motor, Drivetrain & Power System</h3>
+                    <p>Set up motor control, drivetrain, and power distribution.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔌</div>
+                    <h3>Soldering & Cable Management</h3>
+                    <p>Soldering for tidy connections and cable management that actually works. Clean wiring and circuit assembly.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔋</div>
+                    <h3>Battery Management & Safety</h3>
+                    <p>Battery systems, charging, and safe handling. Power distribution and safety practices you’ll actually use.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛠️</div>
+                    <h3>Engineer Kit Included</h3>
+                    <p>You get a full kit — components, tools, and materials — to build and drive your own Hummer RC.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workshops Section -->
+    <section id="workshops" class="workshops">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Workshop <span class="accent">Program</span></h2>
+                <p class="section-subtitle">What you’ll learn, step by step</p>
+            </div>
+            <div class="workshop-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">01</div>
+                    <div class="timeline-content">
+                        <h3>Introduction & Chassis Assembly</h3>
+                        <p>Project overview, safety, and get started with chassis structure and suspension systems.</p>
+                        <ul>
+                            <li>Project overview and objectives</li>
+                            <li>Chassis structure and suspension assembly</li>
+                            <li>Tools and workspace orientation</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">02</div>
+                    <div class="timeline-content">
+                        <h3>Electronics & Motor Drivers</h3>
+                        <p>Assemble and configure motor drivers, wiring, and power distribution.</p>
+                        <ul>
+                            <li>Motor driver installation and wiring</li>
+                            <li>Power distribution and battery setup</li>
+                            <li>Soldering and assembly techniques</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">03</div>
+                    <div class="timeline-content">
+                        <h3>Wireless & Embedded Control</h3>
+                        <p>Set up wireless communication and embedded control systems .</p>
+                        <ul>
+                            <li>Embedded control configuration</li>
+                            <li>Motor control setup</li>
+                            <li>Wireless communication setup</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">04</div>
+                    <div class="timeline-content">
+                        <h3>Final Assembly & Testing</h3>
+                        <p>Bring everything together, integrate systems, and test until it works.</p>
+                        <ul>
+                            <li>Mechanical assembly completion</li>
+                            <li>System integration</li>
+                            <li>Performance testing and calibration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="workshop-info">
+                <div class="info-card">
+                    <h3>Workshop Details</h3>
+                    <div class="info-item">
+                        <strong>Duration:</strong> 5 hours
+                    </div>
+                    <div class="info-item">
+                        <strong>Format:</strong> Hands-on sessions with experienced instructors
+                    </div>
+                    <div class="info-item">
+                        <strong>Engineer Kit:</strong> Full kit with components, tools, and materials
+                    </div>
+                    <div class="info-item">
+                        <strong>Certification:</strong> Certificate when you complete the workshop
+                    </div>
+                    <div class="info-item">
+                        <strong>Take Home:</strong> Keep your assembled Hummer RC
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Core Outcomes Section -->
+            <div class="section-header" style="margin-top: 4rem;">
+                <h2 class="section-title">Core <span class="accent">Outcomes</span></h2>
+                <p class="section-subtitle">What you’ll learn</p>
+            </div>
+            <div class="outcomes-grid">
+                <div class="outcome-item">
+                    <div class="outcome-icon">🎛️</div>
+                    <h4>Motor Control & Power Distribution</h4>
+                    <p>Control motors and distribute power across the vehicle.</p>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-icon">💻</div>
+                    <h4>On-board Electronics</h4>
+                    <p>Understand circuits, components, and how they work together in RC vehicles.</p>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-icon">🔍</div>
+                    <h4>Debugging & Troubleshooting</h4>
+                    <p>Find, diagnose, and fix hardware and system issues.</p>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-icon">🔋</div>
+                    <h4>Battery Management & Safety</h4>
+                    <p>Understand battery systems, charging protocols, and safety handling procedures.</p>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-icon">📱</div>
+                    <h4>Real-Time Control Interface</h4>
+                    <p>Operate and control your vehicle through real-time interfaces.</p>
+                </div>
+                <div class="outcome-item">
+                    <div class="outcome-icon">⚙️</div>
+                    <h4>Testing & Performance Calibration</h4>
+                    <p>Test systems and calibrate for optimal performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Get <span class="accent">In Touch</span></h2>
+                <p class="section-subtitle">Organize a Workshop at Your </p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <h3>Want to host a workshop?</h3>
+                    <p>
+                        We're always up for running Hummer RC at new places. If you're a student, faculty member, 
+                        or admin and want to bring the workshop to your college, get in touch.
+                    </p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <strong>Email:</strong>
+                            <a href="mailto:Contactus@ssev.co.in">Contactus@ssev.co.in</a>
+                        </div>
+                        <div class="contact-item">
+                            <strong>Phone:</strong>
+                            <a href="tel:+918106547722">+91 8106547722</a>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="college">College/Institution</label>
+                        <input type="text" id="college" name="college" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h2>Hummer <span class="accent">RC</span></h2>
+                    <p>Build RC cars. Learn by doing.</p>
+                </div>
+                <div class="footer-links">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About</a></li>
+                        <li><a href="#workshops">Workshops</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>Follow Us</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-link" aria-label="GitHub">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="YouTube">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram">
+                            <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Hummer RC. All rights reserved. | Educational Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+

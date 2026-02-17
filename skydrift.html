@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky Drift Workshop</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <a href="#heroSection" class="skip-link">Skip to main content</a>
+    <!-- Premium Loading Screen with Animated Drone -->
+    <div class="loading-screen" id="loadingScreen">
+        <!-- Background Elements -->
+        <div class="loading-background-gradient"></div>
+        <div class="loading-curved-shapes">
+            <div class="loading-curve loading-curve-1"></div>
+            <div class="loading-curve loading-curve-2"></div>
+            <div class="loading-curve loading-curve-3"></div>
+        </div>
+        
+        <!-- SSEV Logo -->
+        <div class="ssev-logo-loading">
+            <img src="logo.png" alt="SSEV Logo" class="logo-image-loading">
+        </div>
+        
+        <!-- Animated Drone -->
+        <div class="drone-container-loading" id="droneContainerLoading">
+            <div class="drone-loading" id="droneLoading">
+                <!-- Central Body -->
+                <div class="drone-body-loading">
+                    <div class="body-frame-loading">
+                        <div class="body-top-loading"></div>
+                        <div class="body-bottom-loading"></div>
+                        <div class="body-center-circle-loading"></div>
+                        <div class="body-line-loading"></div>
+                    </div>
+                </div>
+                
+                <!-- Four Arms with Propeller Guards -->
+                <div class="arm-loading arm-1-loading">
+                    <div class="arm-line-loading"></div>
+                    <div class="propeller-guard-loading">
+                        <div class="motor-loading">
+                            <div class="propeller-loading prop-1-loading">
+                                <div class="blade-loading blade-1-loading"></div>
+                                <div class="blade-loading blade-2-loading"></div>
+                                <div class="blade-loading blade-3-loading"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arm-loading arm-2-loading">
+                    <div class="arm-line-loading"></div>
+                    <div class="propeller-guard-loading">
+                        <div class="motor-loading">
+                            <div class="propeller-loading prop-2-loading">
+                                <div class="blade-loading blade-1-loading"></div>
+                                <div class="blade-loading blade-2-loading"></div>
+                                <div class="blade-loading blade-3-loading"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arm-loading arm-3-loading">
+                    <div class="arm-line-loading"></div>
+                    <div class="propeller-guard-loading">
+                        <div class="motor-loading">
+                            <div class="propeller-loading prop-3-loading">
+                                <div class="blade-loading blade-1-loading"></div>
+                                <div class="blade-loading blade-2-loading"></div>
+                                <div class="blade-loading blade-3-loading"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="arm-loading arm-4-loading">
+                    <div class="arm-line-loading"></div>
+                    <div class="propeller-guard-loading">
+                        <div class="motor-loading">
+                            <div class="propeller-loading prop-4-loading">
+                                <div class="blade-loading blade-1-loading"></div>
+                                <div class="blade-loading blade-2-loading"></div>
+                                <div class="blade-loading blade-3-loading"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Loading Content -->
+        <div class="loading-content-wrapper">
+            <div class="loading-text-wrapper">
+                <span class="loading-text-main">DRONES</span>
+                <span class="loading-text-sub">WORKSHOP</span>
+            </div>
+            
+            <div class="loading-progress-container">
+                <div class="progress-line">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text" id="progressPercent">0%</div>
+            </div>
+            
+            <div class="status-text-loading" id="statusTextLoading">Initializing Workshop</div>
+        </div>
+    </div>
+    
+    <!-- Main Website -->
+    <div class="main-website" id="mainWebsite" style="display: none; opacity: 0;">
+        <!-- Hero Section - Full Screen Video/Image -->
+        <section class="hero-fullscreen" id="heroSection">
+            <div class="hero-media">
+                <video autoplay muted loop playsinline preload="auto" class="hero-video" id="heroVideo">
+                    <source src="firstback.mp4" type="video/mp4">
+                </video>
+                <div class="hero-overlay"></div>
+            </div>
+            
+            <!-- Home (Back) button - left -->
+            <a href="index.html" class="hero-home-link">Home</a>
+            <!-- SSEV Logo - right -->
+            <div class="ssev-logo-hero">
+                <img src="logo.png" alt="SSEV Logo" class="logo-image-hero">
+            </div>
+            <div class="hero-content">
+                <h1 class="hero-title" data-text="Sky Drift Workshop">Sky Drift Workshop</h1>
+                <p class="hero-subtitle">Learn drone technology — build, calibrate, and fly</p>
+                <div class="hero-cta">
+                    <a href="#workshops" class="btn-hero btn-hero-primary">Explore Program</a>
+                    <a href="#contact" class="btn-hero btn-hero-outline">Get in Touch</a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="arrow"></div>
+            </div>
+        </section>
+
+        <!-- Features Section with Background Video (About Sky Drift – second page) -->
+        <section class="features-section" id="features">
+            <div class="features-background">
+                <video autoplay muted loop playsinline preload="none" class="features-video">
+                    <source src="workshop back.mp4" type="video/mp4">
+                </video>
+                <div class="features-overlay"></div>
+            </div>
+            <div class="features-content">
+                <h2 class="features-title">Sky Drift <span class="feature-sparkle" aria-hidden="true">✨</span></h2>
+                <div class="skydrift-details">
+                    <p class="skydrift-lead">Students learn drone technology.</p>
+                    <p>Students learn drone technology through a comprehensive, hands-on program that covers frame assembly, motor integration, sensor calibration, soldering, embedded system configuration, and flight testing. The curriculum is designed to ensure a strong understanding of both the hardware and software aspects of drone engineering, aligned with modern industry practices and real-world applications.</p>
+                    <p>Whether students prefer flying with FPV goggles or standard line-of-sight control, the program provides complete guidance—from safety introduction and drone assembly to software setup and supervised flight sessions. This structured approach ensures learners gain practical experience, technical confidence, and a solid foundation in drone development and operation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Technical Features (before Workshop Program) -->
+        <section class="technical-features-section" id="technical-features">
+            <div class="technical-features-background">
+                <video autoplay muted loop playsinline preload="none" class="technical-features-video">
+                    <source src="workshop back.mp4" type="video/mp4">
+                </video>
+                <div class="technical-features-overlay"></div>
+            </div>
+            <div class="technical-features-content">
+                <div class="section-header">
+                    <h2 class="section-title">Technical <span class="accent">Features</span></h2>
+                    <p class="section-subtitle">What you’ll build and use</p>
+                </div>
+                <div class="technical-features-grid">
+                    <div class="technical-feature-card">
+                        <span class="technical-feature-icon">⚙</span>
+                        <h3>Flight Controller & Calibration</h3>
+                        <p>Configure and calibrate the flight controller using Betaflight. Bind the transmitter, perform accelerometer, gyroscope, and GPS calibration, and verify flight stability before operation</p>
+                    </div>
+                    <div class="technical-feature-card">
+                        <span class="technical-feature-icon">📡</span>
+                        <h3>FPV & Line-of-Sight</h3>
+                        <p> Traditional piloting modes. Easily set up your FPV receiver and camera, and connect your standard remote controller for reliable control.</p>
+
+                    </div>
+                    <div class="technical-feature-card">
+                        <span class="technical-feature-icon">🔧</span>
+                        <h3>Hardware & Assembly</h3>
+                        <p>Frame, motors, ESCs — put it all together.Brushless motors, ESCs,  flight controller. Motor mounting, wiring, and cable management.</p>
+                    </div>
+                    <div class="technical-feature-card">
+                        <span class="technical-feature-icon">⚡</span>
+                        <h3>Electrical & Power</h3>
+                        <p>Power distribution, soldering, and wiring. LiPo battery, PDB, and ESC power rails. Safe charging and handling practices.</p>
+                    </div>
+                    <div class="technical-feature-card">
+                        <span class="technical-feature-icon">📟</span>
+                        <h3>Transmitter & Tuning</h3>
+                        <p>Bind your transmitter, map channels, and tune for smooth flight. Throttle curves, PID basics, and troubleshooting.</p>
+                    </div>
+                    <div class="technical-feature-card">
+                        <span class="technical-feature-icon">🛩</span>
+                        <h3>Software Stack</h3>
+                        <p>Install and flash Betaflight (or similar firmware), understand the CLI fundamentals, calibrate your ESCs, select your preferred ESC control protocol, and configure your ESC settings for smooth and reliable performance</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workshop Program — single slide (01–04 + Workshop Details) -->
+        <section class="workshop-structure-section workshops" id="workshops">
+            <div class="workshop-structure-background">
+                <video autoplay muted loop playsinline preload="none" class="workshop-structure-video">
+                    <source src="workshop back.mp4" type="video/mp4">
+                </video>
+                <div class="workshop-structure-overlay"></div>
+            </div>
+            <div class="workshop-structure-content">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Workshop <span class="accent">Program</span></h2>
+                        <p class="section-subtitle">What you’ll learn, step by step</p>
+                    </div>
+                    <div class="workshop-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-number">01</div>
+                            <div class="timeline-content">
+                                <h3>Introduction & Drone Basics</h3>
+                                <p>Kick off with safety, core components, and FPV vs line-of-sight. Hands-on training starts in the initial phase of the program..</p>
+                                <ul>
+                                    <li>Project overview and safety briefing</li>
+                                    <li>Introduction to drone types and components</li>
+                                    <li>Tools and workspace orientation</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-number">02</div>
+                            <div class="timeline-content">
+                                <h3>Hardware & Assembly</h3>
+                                <p>Build the drone: frame, motors, ESCs, flight controller, and wiring. Put it together and wire it up.</p>
+                                <ul>
+                                    <li>Frame assembly and motor mounting</li>
+                                    <li>Flight controller and ESC wiring</li>
+                                    <li>Soldering and cable management</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-number">03</div>
+                            <div class="timeline-content">
+                                <h3>Software & Calibration</h3>
+                                <p>Set up and configure your flight controller, flash firmware (Betaflight/Cleanflight or similar), ESCs. Learn essential CLI basics, tune your build for optimal performance, and configure FPV or line-of-sight control to ensure stable and flight-ready operation.</p>
+                                <ul>
+                                    <li>Flight controller setup (e.g., Betaflight, Cleanflight, INAV/Misson control)</li>
+                                    <li>Transmitter binding and calibration</li>
+                                    <li>FPV or line-of-sight control setup</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-number">04</div>
+                            <div class="timeline-content">
+                                <h3>Flight Training & Testing</h3>
+                                <p>Final checks, test flights, and guided practice. You’ll get confident with takeoff, hover, and basic moves.</p>
+                                <ul>
+                                    <li>Pre-flight checks and first flight</li>
+                                    <li>Hover and basic maneuver practice</li>
+                                    <li>Troubleshooting and tuning tips</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="workshop-info">
+                        <div class="info-card">
+                            <h3>Workshop Details</h3>
+                            <div class="info-item">
+                                <strong>Duration:</strong> 5 hours
+                            </div>
+                            <div class="info-item">
+                                <strong>Platform:</strong> Betaflight configuration, BLHeli ESC setup and tuning, and basic embedded programming using Visual Studio Code (VS Code)
+                            </div>
+                            <div class="info-item">
+                                <strong>Format:</strong> Hands-on sessions with experienced instructors
+                            </div>
+                            <div class="info-item">
+                                <strong>Engineer Kit:</strong> Full kit with components, tools, and materials
+                            </div>
+                            <div class="info-item">
+                                <strong>Certification:</strong> Completion certificate at the end of the workshop 
+                            </div>
+                            <div class="info-item">
+                                <strong>Take Home:</strong> Keep your assembled drone (where applicable)*
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Outcomes (before Workshop Gallery) -->
+        <section class="workshop-structure-section workshops core-outcomes-section" id="outcomes">
+            <div class="workshop-structure-background">
+                <video autoplay muted loop playsinline preload="none" class="workshop-structure-video">
+                    <source src="workshop back.mp4" type="video/mp4">
+                </video>
+                <div class="workshop-structure-overlay"></div>
+            </div>
+            <div class="workshop-structure-content">
+                <div class="container">
+                    <div class="section-header">
+                        <h2 class="section-title">Core <span class="accent">Outcomes</span></h2>
+                        <p class="section-subtitle">What you’ll learn</p>
+                    </div>
+                    <div class="outcomes-grid">
+                        <div class="outcome-item">
+                            <div class="outcome-icon">🛩️</div>
+                            <h4>Flight Control & Stabilization</h4>
+                            <p>How flight controllers and ESCs keep the drone stable and responsive.</p>
+                        </div>
+                        <div class="outcome-item">
+                            <div class="outcome-icon">🔧</div>
+                            <h4>Hardware Assembly & Wiring</h4>
+                            <p>Frame assembly, motor mounting, and clean wiring — hands-on.</p>
+                        </div>
+                        <div class="outcome-item">
+                            <div class="outcome-icon">📡</div>
+                            <h4>RC & Wireless Control</h4>
+                            <p>Bind your transmitter, calibrate, and fly FPV or line-of-sight.</p>
+                        </div>
+                        <div class="outcome-item">
+                            <div class="outcome-icon">🔍</div>
+                            <h4>Debugging & Troubleshooting</h4>
+                            <p>Track down and fix common issues: motor direction, ESC calibration, and connectivity.</p>
+                        </div>
+                        <div class="outcome-item">
+                            <div class="outcome-icon">🔋</div>
+                            <h4>Battery & Power Safety</h4>
+                            <p>Battery handling, charging protocols, and power distribution for safe operation.</p>
+                        </div>
+                        <div class="outcome-item">
+                            <div class="outcome-icon">📷</div>
+                            <h4>FPV / Camera Setup</h4>
+                            <p>Optional FPV camera and video link setup for first-person view flying.</p>
+                        </div>
+                        <div class="outcome-item">
+                            <div class="outcome-icon">⚙️</div>
+                            <h4>Calibration & Tuning</h4>
+                            <p>Sensor calibration, PID basics, and tuning for stable flight and smooth control.</p>
+                        </div>
+                        <div class="outcome-item">
+                            <div class="outcome-icon">🎓</div>
+                            <h4>Professional Piloting Basics</h4>
+                            <p>Pre-flight checks, safety basics, and the skills you need to fly responsibly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section class="gallery-section" id="gallery">
+            <div class="gallery-background">
+                <video autoplay muted loop playsinline preload="none" class="gallery-video">
+                    <source src="workshop back.mp4" type="video/mp4">
+                </video>
+                <div class="gallery-overlay"></div>
+            </div>
+            <div class="gallery-content">
+                <div class="gallery-header">
+                    <h2>Workshop Gallery</h2>
+                    <p>Explore Our Training Sessions</p>
+                </div>
+                <div class="gallery-container">
+                    <div class="gallery-item" data-index="0">
+                        <img src="REMOTE.png" alt="Remote" class="gallery-image">
+                        <div class="gallery-overlay"><span class="gallery-title">Remote Control</span></div>
+                    </div>
+                    <div class="gallery-item" data-index="1">
+                        <img src="components parts.png" alt="Component" class="gallery-image">
+                        <div class="gallery-overlay"><span class="gallery-title">Component</span></div>
+                    </div>
+                    <div class="gallery-item" data-index="2">
+                        <img src="workshop gallery(132).jpg" alt="Training Session" class="gallery-image">
+                        <div class="gallery-overlay"><span class="gallery-title">Training Session</span></div>
+                    </div>
+                    <div class="gallery-item" data-index="3">
+                        <img src="workshop gallery(133).JPG" alt="Workshop Session" class="gallery-image">
+                        <div class="gallery-overlay"><span class="gallery-title">Workshop Session</span></div>
+                    </div>
+                    <div class="gallery-item" data-index="4">
+                        <img src="wmremove-transformed.jpeg" alt="Drone" class="gallery-image">
+                        <div class="gallery-overlay"><span class="gallery-title">Drone</span></div>
+                    </div>
+                    <div class="gallery-item" data-index="5">
+                        <img src="wmremove-transformed (1).jpeg" alt="Workshop Sessions" class="gallery-image">
+                        <div class="gallery-overlay"><span class="gallery-title">Workshop Sessions</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="contact">
+            <div class="contact-background">
+                <video autoplay muted loop playsinline preload="none" class="contact-video">
+                    <source src="firstback.mp4" type="video/mp4">
+                </video>
+                <div class="contact-overlay"></div>
+            </div>
+            <div class="container contact-container">
+                <div class="section-header contact-section-header">
+                    <h2 class="section-title">Get <span class="accent">In Touch</span></h2>
+                    <p class="section-subtitle">Organize a Workshop at Your University</p>
+                </div>
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h3>Want to host a workshop?</h3>
+                        <p>We’re always keen to run workshops at new places. If you’re a student, faculty member, or admin interested in bringing Sky Drift to your university, drop us a line.</p>
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <strong>Email:</strong>
+                                <a href="mailto:Contactus@ssev.co.in">Contactus@ssev.co.in</a>
+                            </div>
+                            <div class="contact-item">
+                                <strong>Phone:</strong>
+                                <a href="tel:+918106547722">+91 8106547722</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-form-wrapper">
+                    <div class="contact-form-message" id="contactFormMessage" aria-live="polite"></div>
+                    <form class="contact-form" id="contactForm" action="#" method="post">
+                        <div class="form-group">
+                            <label for="contactName">Name</label>
+                            <input type="text" id="contactName" name="name" required placeholder="Your name">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactEmail">Email</label>
+                            <input type="email" id="contactEmail" name="email" required placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactCollege">College/Institution</label>
+                            <input type="text" id="contactCollege" name="college" required placeholder="Your college or institution">
+                        </div>
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" name="message" rows="5" required placeholder="Your message"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Message</button>
+                    </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="sky-footer">
+            <div class="sky-footer-inner">
+                <div class="sky-footer-brand">
+                    <img src="logo.png" alt="SSEV" class="sky-footer-logo">
+                    <span class="sky-footer-name">Sky Drift Workshop</span>
+                </div>
+                <p class="sky-footer-tagline">Build drones. Learn to fly.</p>
+                <div class="sky-footer-links">
+                    <a href="#heroSection">Back to top</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <p class="sky-footer-copy">© Sky Drift · SSEV</p>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

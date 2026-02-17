@@ -1,0 +1,528 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Change this value to set the height of the Explore blocks (Hummer & Sky Drift) */
+:root {
+    --trek-card-height: 280px;
+}
+
+html {
+    scroll-behavior: smooth;
+    background: #0a0a0a;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0a0a0a;
+    background-image: linear-gradient(rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.55) 100%),
+        url('https://images.unsplash.com/photo-1634452015397-ad0686a2ae2d?w=1920');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #fff;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* One-flow sections: slide to get About, then Explore */
+.trek-section {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5rem 1.5rem 3rem;
+    text-align: center;
+}
+
+.trek-home.trek-section {
+    align-items: center;
+    text-align: center;
+}
+
+.trek-home .master-header {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.home-sub {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 0.1em;
+    margin-top: 1rem;
+    font-weight: 400;
+}
+
+.about-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.5rem 2.5rem;
+    margin-top: 2.5rem;
+}
+
+.about-highlight-item {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.85);
+    letter-spacing: 0.08em;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.about-h-icon {
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.7rem;
+}
+
+.trek-home .home-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateY(-8vh);
+}
+
+.trek-about .page-title {
+    margin-bottom: 2rem;
+}
+
+.trek-about .about-content {
+    max-width: 600px;
+    width: 100%;
+}
+
+/* Stats strip (before Explore) */
+.trek-stats {
+    padding: 3.5rem 1.5rem;
+    background: rgba(0, 0, 0, 0.35);
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.trek-stats-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    gap: 3.5rem;
+    flex-wrap: wrap;
+}
+
+.trek-stat {
+    text-align: center;
+}
+
+.trek-stat-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.05em;
+    display: inline-block;
+    min-width: 1.4em;
+    text-align: right;
+}
+
+.trek-stat-plus {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.75);
+    margin-left: 2px;
+}
+
+.trek-stat-label {
+    display: block;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.65);
+    margin-top: 0.4rem;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .trek-stats-inner { gap: 2.5rem; }
+}
+
+.trek-explore {
+    padding-bottom: 4rem;
+}
+
+.trek-explore .section-heading {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    margin-bottom: 0.75rem;
+}
+
+.trek-explore .master-tagline {
+    margin-bottom: 2.75rem;
+}
+
+.trek-explore .master-grid {
+    max-width: 820px;
+}
+
+/* Shared nav */
+.trek-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+    background: rgba(10, 10, 10, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+}
+
+.trek-nav-logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.trek-nav-logo img {
+    height: 36px;
+    width: auto;
+    display: block;
+}
+
+.trek-nav-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.trek-nav-links a {
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.7);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.trek-nav-links a:hover,
+.trek-nav-links a.active {
+    color: #fff;
+}
+
+.master-wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 5rem 1.5rem 2rem;
+}
+
+.master-header {
+    text-align: left;
+    margin-bottom: 3rem;
+}
+
+.master-logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.master-tagline {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+    font-weight: 400;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+
+.master-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    width: 100%;
+    max-width: 820px;
+    flex: 1;
+    align-items: start;  /* so card height is controlled by --trek-card-height, not grid stretch */
+}
+
+.master-card {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    height: var(--trek-card-height);
+    min-height: var(--trek-card-height);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.master-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 255, 255, 0.08);
+}
+
+.card-image {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: filter 0.35s ease;
+}
+
+.master-card:hover .card-image img {
+    filter: blur(6px);
+}
+
+.card-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.2) 50%, rgba(0, 0, 0, 0.15) 100%);
+}
+
+.master-card.hummer .card-bg,
+.master-card.cypunck .card-bg {
+    background: linear-gradient(to top, rgba(20, 10, 35, 0.82) 0%, rgba(10, 5, 20, 0.35) 50%, rgba(5, 2, 15, 0.2) 100%);
+}
+
+.master-card.skydrift .card-bg {
+    background: linear-gradient(to top, rgba(5, 15, 35, 0.82) 0%, rgba(2, 8, 25, 0.35) 50%, rgba(0, 5, 20, 0.2) 100%);
+}
+
+.card-content {
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+    padding: 1.1rem 1.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+    margin-bottom: 0.4rem;
+}
+
+.card-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.5rem;
+    color: #fff;
+}
+
+.master-card.hummer .card-title,
+.master-card.cypunck .card-title {
+    color: #c8a8ff;
+    text-shadow: 0 0 20px rgba(200, 168, 255, 0.3);
+}
+
+.master-card.skydrift .card-title {
+    color: #8ac4ff;
+    text-shadow: 0 0 20px rgba(138, 196, 255, 0.3);
+}
+
+.card-desc {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+    line-height: 1.45;
+    margin-bottom: 0.75rem;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.35s ease, max-height 0.35s ease;
+}
+
+.master-card:hover .card-desc {
+    opacity: 1;
+    max-height: 200px;
+}
+
+.card-cta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.9);
+    margin-top: auto;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.master-card:hover .card-cta {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+.master-footer {
+    margin-top: 3rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.4);
+    letter-spacing: 0.05em;
+}
+
+.master-footer a {
+    color: rgba(255, 255, 255, 0.6);
+    text-decoration: none;
+}
+
+.master-footer a:hover {
+    color: #fff;
+}
+
+/* Home page (name of website) */
+.page-home .home-header {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.home-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+}
+
+.trek-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.trek-btn-outline {
+    color: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: transparent;
+}
+
+.trek-btn-outline:hover {
+    border-color: rgba(255, 255, 255, 0.6);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.trek-btn-primary {
+    color: #0a0a0a;
+    border: 1px solid transparent;
+    background: #fff;
+}
+
+.trek-btn-primary:hover {
+    background: #e8e8e8;
+}
+
+/* About page */
+.page-about .about-content {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+
+.page-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 2rem;
+    color: #fff;
+}
+
+.about-lead {
+    font-size: 1.15rem;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 1.25rem;
+    line-height: 1.6;
+}
+
+.about-content p {
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.75);
+    line-height: 1.7;
+    margin-bottom: 1rem;
+}
+
+.about-content a {
+    color: #8ac4ff;
+    text-decoration: none;
+}
+
+.about-content a:hover {
+    text-decoration: underline;
+}
+
+.about-list {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+    text-align: left;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.about-list li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.about-list li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+    .trek-section {
+        padding: 4rem 1rem 2rem;
+    }
+    .trek-explore .master-tagline {
+        margin-bottom: 2rem;
+    }
+    .master-grid {
+        gap: 1.5rem;
+    }
+    .card-content {
+        padding: 1rem 1.25rem;
+    }
+}
